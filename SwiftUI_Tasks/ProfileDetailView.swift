@@ -6,19 +6,31 @@
 //
 
 import SwiftUI
+import Combine
 
-struct User: Identifiable {
+
+@Observable
+class User: Identifiable {
     let id = UUID()
-    let name: String
+    var name: String
     let age: Int
-    let location: String
+    var location: String
     var isPremium: Bool = false
+    var email: String
+    
+    init(name: String, age: Int, location: String, isPremium: Bool, email: String) {
+        self.name = name
+        self.age = age
+        self.location = location
+        self.isPremium = isPremium
+        self.email = email
+    }
 }
 
 struct ProfileDetailView: View {
     private let users = [
-        User(name: "Tahir", age: 27, location: "Buenos Aires", isPremium: true),
-        User(name: "Franklin", age: 31, location: "Melbourne", isPremium: false)
+        User(name: "Tahir", age: 27, location: "Buenos Aires", isPremium: true, email: "Honda@gmail.com"),
+        User(name: "Franklin", age: 31, location: "Melbourne", isPremium: false, email: "Toyota@gmail.com")
     ]
     
     var body: some View {
